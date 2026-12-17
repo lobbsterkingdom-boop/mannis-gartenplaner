@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+    <title>Mannis Gartenplaner</title>
+    <meta name="description" content="Manfreds persönlicher Gartenplaner für Projekte, Fotos, Projektpläne, Gartensprüche und saisonale Termine – komplett lokal und offline auf dem Smartphone." />
+    <meta name="theme-color" content="#153e4d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Mannis Gartenplaner" />
+    <meta property="og:title" content="Mannis Gartenplaner" />
+    <meta property="og:description" content="Manfreds persönlicher Gartenplaner – komplett lokal und offline auf dem Smartphone nutzbar." />
+    <meta property="og:type" content="website" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var h = location.hostname;
+        if (h.endsWith('.replit.dev') || h === 'localhost' || h === '127.0.0.1') {
+          var jobs = [];
+          var hadSw = false;
+          if ('serviceWorker' in navigator) {
+            jobs.push(
+              navigator.serviceWorker.getRegistrations().then(function (regs) {
+                if (regs.length > 0) hadSw = true;
+                return Promise.all(regs.map(function (r) { return r.unregister(); }));
+              })
+            );
+          }
+          if ('caches' in window) {
+            jobs.push(
+              caches.keys().then(function (keys) {
+                if (keys.length > 0) hadSw = true;
+                return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+              })
+            );
+          }
+          Promise.all(jobs).then(function () {
+            if (hadSw && !sessionStorage.getItem('manni_sw_reloaded_v4')) {
+              sessionStorage.setItem('manni_sw_reloaded_v4', '1');
+              location.reload();
+            }
+          });
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/mannis-gartenplaner/assets/index-Du53T8Id.js"></script>
+    <link rel="stylesheet" crossorigin href="/mannis-gartenplaner/assets/index-BPXMtQrZ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
